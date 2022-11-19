@@ -8,10 +8,6 @@ class TestCommand extends SlashCommand {
         this.setRegistrationType(RegistrationType.Guild);
     }
 
-    /**
-     * @param {Client} client The discord.js client
-     * @param {ChatInputCommandInteraction} interaction 
-     */
     execute(client, interaction) {
         interaction.reply({ content: "Test Command", ephemeral: true });
     }
@@ -113,3 +109,48 @@ class PingContextMenu extends ContextCommand.User {
 }
 
 module.exports = PingContextMenu;
+```
+
+# Interaction/Component Handlers
+When wanting to handle interactions like button events, there's more than one way in doing it.
+
+1. Handling the interaction within a command:
+```javascript
+class PollCommand extends SlashCommand {
+    constructor() {
+        super(Commands.slash("test", "OMG! Test command."));
+        this.addButtonIds("poll");
+    }
+
+    execute(client, interaction) {
+        const optionBtn = new ButtonBuilder().setStyle(ComponentIdBuilder.build("poll", 0)).setLabel('Vote').setStyle(ButtonStyle.Primary);
+        const row = new ActionRowBuilder().addComponents(optionBtn);
+        interaction.reply({ content: 'If you are cool, vote!', components: [row] })
+    }
+   
+    handleButton(buttonInteraction) {
+        interaction.reply({ content: 'Added vote', emphemeral: true });
+    }
+}
+
+module.exports = PollCommand;
+```
+
+2. Having a second class extending the `ComponentHandler` class:
+```javascript
+class PollHandler extends ComponentHandler {
+    constructor() {
+        super();
+        this.addButtonIds("poll")
+    }
+   
+    handleButton(buttonInteraction) {
+        interaction.reply({ content: 'Added vote', emphemeral: true });
+    }
+}
+
+module.exports = PollCommand;
+```
+The same works for `SelectMenu`s & `ModalSubmit`s
+
+It is highly recommended to use the `ComponentIdBuilder#build` when mapping component ids however it is not necessary. 

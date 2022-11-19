@@ -1,6 +1,6 @@
 # Slash Commands
 DIH4DJS makes it quite easy to create Slash Commands.
-Just let your class extends the `SlashCommand` class, and you're basically ready to go. Everything about the command itself, like the `CommandData`, must be set in the constructor.
+Just let your class extends the [`SlashCommand`](https://github.com/OoP1nk/DIH4DJS/blob/main/src/interactions/commands/application/SlashCommand.ts#L30). class, and you're basically ready to go. Everything about the command itself, like the `CommandData`, must be set in the constructor.
 ```javascript
 class TestCommand extends SlashCommand {
     constructor() {
@@ -45,7 +45,7 @@ module.exports = AppleSubcommand;
 ```
 Subcommands work just like regular Slash Commands.
 
-The only difference is that a Subcommand must extend `SlashCommand.Subcommand` instead of `SlashCommand`.
+The only difference is that a Subcommand must extend [`SlashCommand.Subcommand`](https://github.com/OoP1nk/DIH4DJS/blob/main/src/interactions/commands/application/SlashCommand.ts#L82) instead of [`SlashCommand`](https://github.com/OoP1nk/DIH4DJS/blob/main/src/interactions/commands/application/SlashCommand.ts#L30).
 
 ## Subcommand Groups
 Subcomand Groups are another posibility for nesting commands. With Subcommand Groups, we coule create a command structure like this:
@@ -93,7 +93,7 @@ module.exports = AppleSubcommand;
 ```
 
 # Context Commands
-The process of creating Context Menu Commands is very similar to Slash Commands. First, you have to define what type of Context Command it is, by either extending `ContextCommand.User` or `ContextCommnad.Message`.
+The process of creating Context Menu Commands is very similar to Slash Commands. First, you have to define what type of Context Command it is, by either extending [`ContextCommand.User`](https://github.com/OoP1nk/DIH4DJS/blob/main/src/interactions/commands/application/ContextCommand.ts#L27) or [`ContextCommnad.Message`](https://github.com/OoP1nk/DIH4DJS/blob/main/src/interactions/commands/application/ContextCommand.ts#L28).
 
 ## User Context Menus
 ```javascript
@@ -136,7 +136,7 @@ class PollCommand extends SlashCommand {
 module.exports = PollCommand;
 ```
 
-2. Having a second class extending the `ComponentHandler` class:
+2. Having a second class extending the [`ComponentHandler`](https://github.com/OoP1nk/DIH4DJS/blob/main/src/interactions/ComponentHandler.ts) class:
 ```javascript
 class PollHandler extends ComponentHandler {
     constructor() {
@@ -151,6 +151,6 @@ class PollHandler extends ComponentHandler {
 
 module.exports = PollCommand;
 ```
-The same works for `SelectMenu`s & `ModalSubmit`s
+The same works for [`SelectMenu`](https://discord.js.org/#/docs/builders/main/class/SelectMenuBuilder)s & [`Modal`](https://discord.js.org/#/docs/builders/main/class/ModalBuilder)s
 
-It is highly recommended to use the `ComponentIdBuilder#build` when mapping component ids however it is not necessary. 
+It is highly recommended to use the [`ComponentIdBuilder#build`](https://github.com/OoP1nk/DIH4DJS/blob/main/src/utils/ComponentIdBuilder.ts#L48) when mapping component ids however it is not necessary. 

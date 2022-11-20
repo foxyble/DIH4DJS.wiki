@@ -53,5 +53,5 @@ const dih4djs = new DIH4DJS(client, {
     }
 });
 ```
-Upon calling `.build()`, the package will register all commands that are in the specified directories.
+Upon initialising the `DIH4DJS` instance the given directories will be scanned for commands and will be registered if automatic command registration is enabled.
 

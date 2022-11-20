@@ -5,6 +5,7 @@ This version of DIH4DJS **must** be used with the following version of [discord.
 ```sh-session
 npm install dih4djs
 yarn add dih4djs
+pnpm add dih4djs
 ```
 
 # Getting Started

@@ -10,35 +10,47 @@ yarn add dih4djs
 # Getting Started
 Creating a new DIH4DJS instance in very easy:
 ```javascript
-const dih4djs = new DIH4DJSBuilder()
-    .setClient(client)
-    .setCommandPackages("CommandDir1", "CommandDir2")
-    .setTestingGuild("TestGuildId")
-    .build()
+const dih4djs = new DIH4DJS(client, {
+    packages: ["./systems/"],
+    logging: {
+        blocked: [
+            DIH4DJSLogger.Type.SlashCommandRegistered
+        ]
+    }
+});
 ```
 
 ## Manual Command Registration
-To manually register commands, use the following methods **AFTER** you've `.build();` your DIH4DJS instance.
+To manually register commands, disable automatic command registration by setting the `registerOnReady` property to `false`. Then using the following methods **AFTER** you've created your DIH4DJS instance.
 ```javascript
-const dih4djs = new DIH4DJSBuilder()
-    .setClient(client)
-    .setTestingGuild("TestGuildId")
-    .build()
+const dih4djs = new DIH4DJS(client, {
+    registerOnReady: false,
+    logging: {
+        blocked: [
+            DIH4DJSLogger.Type.SlashCommandRegistered
+        ]
+    }
+});
 dih4djs.addSlashCommands(new HelloWorldCommand(), new SomethingInterestingCommand());
 dih4djs.addContextCommands(new HelloWorldContext(), new SomethingInterestingContext());
 ```
 
+*PS:* When manually registering commands make sure you run `DIH4DJS#registerInstactions()` **AFTER** you have added your commands.
+
 ## Automatic Command Registration
-Alternatively, you can specify packages/directories on the `DIH4DJSBuilder` instance which will be scanned for all instances extending the following:
+Alternatively, you can specify packages/directories on the `DIH4DJS` instance which will be scanned for all instances extending the following:
 - `SlashCommand`
 - `ContextCommand.User`
 - `ContextCommand.Message`
 ```javascript
-const dih4djs = new DIH4DJSBuilder()
-    .setClient(client)
-    .setCommandPackages("./path/to/my/commands/")
-    .setTestingGuild("TestGuildId")
-    .build()
+const dih4djs = new DIH4DJS(client, {
+    packages: ["./systems/"],
+    logging: {
+        blocked: [
+            DIH4DJSLogger.Type.SlashCommandRegistered
+        ]
+    }
+});
 ```
 Upon calling `.build()`, the package will register all commands that are in the specified directories.
 

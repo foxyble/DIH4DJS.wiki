@@ -4,8 +4,9 @@ Just let your class extends the [`SlashCommand`](https://github.com/OoP1nk/DIH4D
 ```javascript
 class TestCommand extends SlashCommand {
     constructor() {
-        super(Commands.slash("test", "OMG! Test command."));
-        this.setRegistrationType(RegistrationType.Guild);
+        super(Commands.slash("test", "OMG! Test command."), {
+              registrationType: RegistrationType.Guild
+        });
     }
 
     execute(client, interaction) {
@@ -33,7 +34,7 @@ Our Apple Subcommand class should then look like the following:
 ```javascript
 class AppleSubcommand extends SlashCommand.Subcommand {
     constructor() {
-        super(Commands.slashSub("apple", "even more yummy"));
+        super(Commands.slash("apple", "even more yummy"), ApplicationCommandOptionType.Subcommand);
     }
 
     execute(client, interaction) {
@@ -69,8 +70,8 @@ class FruitsCommand extends SlashCommand {
     constructor() {
         super(Commands.slash("fruits", "yummy"));
         this.addSubCommandGroups(
-            SlashCommand.SubcommandGroup.of(Commands.slashGroup("red", "The fruits colour"), new AppleSubcommand(), new CherrySubcommand()),
-            SlashCommand.SubcommandGroup.of(Commands.slashGroup("yellow", "The fruits colour"), new BananaSubcommand(), new LemonSubcommand())
+            SlashCommand.SubcommandGroup.of(Commands.slash("red", "The fruits colour", ApplicationCommandOptionType.SubcommandGroup), new AppleSubcommand(), new CherrySubcommand()),
+            SlashCommand.SubcommandGroup.of(Commands.slash("yellow", "The fruits colour", ApplicationCommandOptionType.SubcommandGroup), new BananaSubcommand(), new LemonSubcommand())
         );
     }
 }
@@ -81,7 +82,7 @@ module.exports = FruitsCommand;
 ```javascript
 class AppleSubcommand extends SlashCommand.Subcommand {
     constructor() {
-        super(Commands.slashSub("apple", "even more yummy"));
+        super(Commands.slash("apple", "even more yummy", , ApplicationCommandOptionType.Subcommand));
     }
 
     execute(client, interaction) {
@@ -118,8 +119,11 @@ When wanting to handle interactions like button events, there's more than one wa
 ```javascript
 class PollCommand extends SlashCommand {
     constructor() {
-        super(Commands.slash("test", "OMG! Test command."));
-        this.addButtonIds("poll");
+        super(Commands.slash("test", "OMG! Test command."), {
+              components: {
+                  handledButtonIds: ["poll"]
+              }
+        });
     }
 
     execute(client, interaction) {
@@ -140,8 +144,9 @@ module.exports = PollCommand;
 ```javascript
 class PollHandler extends ComponentHandler {
     constructor() {
-        super();
-        this.addButtonIds("poll")
+        super({
+            handledButtonIds: ["poll"]
+        });
     }
    
     handleButton(buttonInteraction) {
